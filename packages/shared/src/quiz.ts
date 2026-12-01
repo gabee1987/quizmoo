@@ -1,4 +1,5 @@
 import { z } from 'zod'
+import { MAX_TIME_LIMIT_SEC, youtubeId } from './video.js'
 
 // ---- Question types -------------------------------------------------------
 
@@ -21,7 +22,17 @@ const baseQuestion = z.object({
   id: z.string().min(1),
   text: z.string().trim().min(1).max(500),
   imageId: z.string().optional(),
-  timeLimitSec: z.number().int().min(5).max(180).default(20),
+  /**
+   * A YouTube link the projector plays while the question runs (the phones show nothing of it); the
+   * question's time is then the video's length. Only the link is stored. Missing: no video.
+   */
+  videoUrl: z
+    .string()
+    .trim()
+    .max(200)
+    .refine((url) => youtubeId(url) !== null, 'editor.errors.videoUrl')
+    .optional(),
+  timeLimitSec: z.number().int().min(5).max(MAX_TIME_LIMIT_SEC).default(20),
   points: z.number().int().min(0).max(5000).default(1000),
   /** The group (round) the question belongs to; none for questions outside every group. */
   groupId: z.string().min(1).optional(),

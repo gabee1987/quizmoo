@@ -1117,6 +1117,8 @@
     }
   },
   "screen": {
+    "video": "Question video",
+    "videoSound": "Turn the sound on",
     "joinAt": "Join at",
     "joiningClosed": "Joining is closed",
     "pin": "Game PIN",
@@ -1253,6 +1255,13 @@
     "pickType": "Choose the question type",
     "questionText": "Question",
     "questionImage": "Question image",
+    "video": "YouTube video (optional)",
+    "videoHint": "Plays on the projector while the question runs; phones show only the answers. Set the time to the video's length, so players can answer while it plays.",
+    "videoPreview": "Video preview",
+    "videoUseLength_one": "Set the time to the video's length ({{count}} second)",
+    "videoUseLength_other": "Set the time to the video's length ({{count}} seconds)",
+    "videoTimeSet_one": "The time is the video's length ({{count}} second)",
+    "videoTimeSet_other": "The time is the video's length ({{count}} seconds)",
     "addImage": "Add an image",
     "addImageShort": "Add image",
     "removeImage": "Remove image",
@@ -1312,6 +1321,7 @@
     },
     "errors": {
       "required": "Required.",
+      "videoUrl": "Paste a YouTube link, for example https://www.youtube.com/watch?v=…",
       "tooFew": "Add more.",
       "tooMany": "Too many.",
       "tooLong": "Too long.",
@@ -2987,6 +2997,7 @@
           "paragraphs": [
             "Nobody receives it for their own purposes. The service runs at a hosting provider ({{hosting}}), which stores and processes the data only to run the service, as a processor under its data processing terms. If the provider or its parent company is outside the EU/EEA, transfers rely on the safeguards the GDPR requires: an adequacy decision such as the EU–US Data Privacy Framework, or standard contractual clauses.",
             "E-mails are sent through an e-mail provider ({{mail}}), also acting as a processor: login codes to the host's own address and, when an administrator has entered an address for sign-up notices, a notice naming each new host (username and e-mail address).",
+            "Some questions have a YouTube video, which a host adds as a link. On the projector (never on players' phones) that video is shown in YouTube's privacy-enhanced player (youtube-nocookie.com) while the question runs, so the browser showing the projector connects to YouTube, whose own privacy terms apply to that connection. Only the link is stored in Quizmoo, and players' nicknames and answers are never sent to YouTube.",
             "There are no analytics, advertising or social media tools, and the app loads nothing from other sites. The Feedback link for hosts leads to GitHub, a separate service with its own privacy policy; using it is optional."
           ]
         },

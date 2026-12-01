@@ -505,3 +505,9 @@ export function withImage<T extends { imageId?: string | undefined }>(item: T, i
   const { imageId: _old, ...rest } = item
   return (imageId ? { ...rest, imageId } : rest) as T
 }
+
+/** Sets or removes a question's videoUrl without writing `undefined`. */
+export function withVideo<T extends { videoUrl?: string | undefined }>(item: T, videoUrl: string | undefined): T {
+  const { videoUrl: _old, ...rest } = item
+  return (videoUrl ? { ...rest, videoUrl } : rest) as T
+}

@@ -5,10 +5,11 @@ import { Label } from '@/components/ui/label'
 import { Textarea } from '@/components/ui/textarea'
 import { ChipsInput } from '../../components/chips'
 import { SelectField } from '../../components/select-field'
-import { withImage } from './draft'
+import { withImage, withVideo } from './draft'
 import { ImageField } from './image-field'
 import { NumberField } from './number-field'
 import { OptionsEditor } from './options-editor'
+import { VideoField } from './video-field'
 import type { FieldErrors } from './validate'
 
 export const TIME_LIMITS = [5, 10, 20, 30, 45, 60, 90, 120, 180]
@@ -71,6 +72,15 @@ export function QuestionForm({
         imageId={question.imageId}
         onChange={(imageId) => onChange(withImage(question, imageId))}
         pasteAnywhere
+      />
+
+      <VideoField
+        // A different question gets its own field; the typed text belongs to one question.
+        key={question.id}
+        videoUrl={question.videoUrl}
+        timeLimitSec={question.timeLimitSec}
+        onChange={(videoUrl) => onChange(withVideo(question, videoUrl))}
+        onTime={(timeLimitSec) => onChange({ ...question, timeLimitSec })}
       />
 
       {question.type === 'single' && (

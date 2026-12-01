@@ -55,6 +55,9 @@ describe('app', () => {
     expect(csp).toContain("frame-ancestors 'self'")
     expect(res.headers['x-frame-options']).toBe('SAMEORIGIN')
     expect(csp).toContain('connect-src')
+    // Video questions: only YouTube's privacy-enhanced player may be framed, and it brings no script of ours.
+    expect(csp).toContain("frame-src 'self' https://www.youtube-nocookie.com")
+    expect(csp).not.toContain('youtube.com;')
     expect(csp).not.toContain('upgrade-insecure-requests')
     expect(res.headers['strict-transport-security']).toBeUndefined()
     expect(res.headers['x-content-type-options']).toBe('nosniff')

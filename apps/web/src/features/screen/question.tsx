@@ -1,8 +1,10 @@
-import type { HostSnapshot } from '@quizmoo/shared'
+import { isYoutubeShort, youtubeId, type HostSnapshot } from '@quizmoo/shared'
 import type { ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { FitImage } from '@/components/fit-image'
 import { TimerBar, TimerRing, useTimer } from '@/components/timer'
+import { cn } from '@/lib/cn'
+import { QuestionVideo } from '@/components/youtube-player'
 import { answerProgress } from '@/lib/answer-progress'
 import { lengthMinutes } from '@/lib/game-length'
 import { PausedNote } from '../../components/paused-note'
@@ -20,6 +22,8 @@ export function ScreenQuestion({ host, clockOffset }: { host: HostSnapshot; cloc
   const question = host.question
   if (!question) return null
   const progress = answerProgress(host)
+  const videoId = question.videoUrl ? youtubeId(question.videoUrl) : null
+  const portrait = question.videoUrl ? isYoutubeShort(question.videoUrl) : false
   const info = (
     <>
       <span className="shrink-0">{t('play.questionOf', { index: host.questionIndex + 1, count: host.questionCount })}</span>
@@ -50,8 +54,33 @@ export function ScreenQuestion({ host, clockOffset }: { host: HostSnapshot; cloc
         taller: the picture 3 parts (never more than it needs at full width, the rest goes to the
         answers), the answers 2, never below their own height.
       */}
-      {question.imageId && <FitImage imageId={question.imageId} capHeight className="min-h-40 flex-[3_1_0px]" />}
-      <div className="flex flex-[2_1_0px] flex-col">{answers}</div>
+      {videoId ? (
+        // A video gets the whole height beside the answers: the video on the left as big as it fits, the
+        // answers in one column on the right (the column is narrower than the answers' two-column
+        // breakpoint, a container query).
+        <div className="flex min-h-0 flex-1 gap-6">
+          <QuestionVideo
+            key={host.questionIndex}
+            videoId={videoId}
+            paused={host.pausedAt !== null}
+            syncKey={host.questionEndsAt ?? 0}
+            elapsedSec={() => {
+              const endsAt = host.questionEndsAt ?? 0
+              const remaining = host.pausedAt !== null ? endsAt - host.pausedAt : endsAt - (Date.now() + clockOffset)
+              return Math.max(0, question.timeLimitSec - remaining / 1000)
+            }}
+            portrait={portrait}
+            // A Short is as tall as the space and as wide as that makes it; the answers take the rest.
+            className={portrait ? 'aspect-[9/16] shrink-0' : 'flex-1'}
+          />
+          <div className={cn('@container flex flex-col', portrait ? 'min-w-0 flex-1' : 'w-[26rem] shrink-0')}>{answers}</div>
+        </div>
+      ) : (
+        <>
+          {question.imageId && <FitImage imageId={question.imageId} capHeight className="min-h-40 flex-[3_1_0px]" />}
+          <div className="flex flex-[2_1_0px] flex-col">{answers}</div>
+        </>
+      )}
     </div>
   )
 }

@@ -1117,6 +1117,8 @@
     }
   },
   "screen": {
+    "video": "A kérdés videója",
+    "videoSound": "Hang bekapcsolása",
     "joinAt": "Csatlakozz itt",
     "joiningClosed": "Már nem lehet csatlakozni",
     "pin": "PIN-kód",
@@ -1253,6 +1255,13 @@
     "pickType": "Válaszd ki a kérdés típusát",
     "questionText": "Kérdés",
     "questionImage": "Kérdés képe",
+    "video": "YouTube-videó (nem kötelező)",
+    "videoHint": "A kivetítőn játszódik le, amíg a kérdés tart; a telefonokon csak a válaszok látszanak. Állítsd az időt a videó hosszára, hogy a játékosok közben válaszolhassanak.",
+    "videoPreview": "A videó előnézete",
+    "videoUseLength_one": "Az idő legyen a videó hossza ({{count}} másodperc)",
+    "videoUseLength_other": "Az idő legyen a videó hossza ({{count}} másodperc)",
+    "videoTimeSet_one": "Az idő a videó hossza ({{count}} másodperc)",
+    "videoTimeSet_other": "Az idő a videó hossza ({{count}} másodperc)",
     "addImage": "Kép hozzáadása",
     "addImageShort": "Kép",
     "removeImage": "Kép eltávolítása",
@@ -1312,6 +1321,7 @@
     },
     "errors": {
       "required": "Ezt ki kell tölteni.",
+      "videoUrl": "Illessz be egy YouTube-hivatkozást, például https://www.youtube.com/watch?v=…",
       "tooFew": "Adj hozzá még.",
       "tooMany": "Túl sok.",
       "tooLong": "Túl hosszú.",
@@ -2987,6 +2997,7 @@
           "paragraphs": [
             "Senki nem kapja meg őket a saját céljaira. A szolgáltatás egy tárhelyszolgáltatónál fut ({{hosting}}), amely az adatokat csak a szolgáltatás működtetéséhez tárolja és kezeli, adatfeldolgozóként, a saját adatfeldolgozási feltételei szerint. Ha a szolgáltató vagy az anyavállalata az EU/EGT-n kívül van, az adattovábbítás a GDPR által előírt garanciákon alapul: megfelelőségi határozaton (például az EU–USA adatvédelmi kereten) vagy általános adatvédelmi kikötéseken.",
             "Az e-maileket egy e-mail-szolgáltató küldi ki ({{mail}}), szintén adatfeldolgozóként: a belépőkódokat a játékvezető saját címére, és ha egy adminisztrátor megadott címet a regisztrációs értesítésekhez, egy értesítést, amely minden új játékvezetőt megnevez (felhasználónév és e-mail-cím).",
+            "Egyes kérdésekhez YouTube-videó tartozik, amelyet a játékvezető hivatkozásként ad meg. A kivetítőn (a játékosok telefonján soha) a kérdés ideje alatt a videó a YouTube adatvédelmi szempontból fokozott lejátszójában (youtube-nocookie.com) látszik, így a kivetítőt mutató böngésző csatlakozik a YouTube-hoz, és erre a kapcsolatra a YouTube saját adatvédelmi feltételei vonatkoznak. A Quizmoo csak a hivatkozást tárolja, a játékosok beceneve és válaszai soha nem jutnak el a YouTube-hoz.",
             "Nincs statisztikai, reklám- vagy közösségimédia-eszköz, és az alkalmazás más webhelyről semmit nem tölt be. A játékvezetőknek szóló Visszajelzés link a GitHubra visz, amely külön szolgáltatás a saját adatvédelmi szabályaival; a használata nem kötelező."
           ]
         },

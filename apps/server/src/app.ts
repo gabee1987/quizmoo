@@ -80,6 +80,8 @@ export async function buildApp(config: Config, { db, manager, webDist: webDistOv
         connectSrc: ["'self'", config.APP_ORIGIN.replace(/^http/, 'ws')],
         fontSrc: ["'self'", 'data:'],
         objectSrc: ["'none'"],
+        // The projector's video questions embed YouTube's privacy-enhanced player, and nothing else.
+        frameSrc: ["'self'", 'https://www.youtube-nocookie.com'],
         // Only the app itself may frame its pages: the host's live preview of the projector and a phone.
         frameAncestors: ["'self'"],
         baseUri: ["'self'"],

@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### Video questions (phase 73)
+- A question can have a YouTube link. The projector plays the video while the question runs (without sound at first, with a button for it), follows the host's pause and "show again", and starts at the right second after a reload. Phones show only the answers.
+- On the projector the video is on one side and the answers on the other, with sound, and without YouTube's title overlay (the frame is cropped). A YouTube Short (a `/shorts/` link) is shown upright.
+- The editor previews the video and offers "set the time to the video's length"; the speed bonus rewards early answers as before. The longest question time is now 600 seconds.
+- Only the link is stored, inside the question's JSON: no migration. The projector uses YouTube's privacy-enhanced player (`youtube-nocookie.com`, allowed by the Content-Security-Policy); the privacy notice and records of processing say so.
+
 ## 1.14.0 – 2026-11-13
 
 ### E-mail code login, open sign-up and host budgets (phase 71)

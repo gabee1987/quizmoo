@@ -22,6 +22,8 @@ Collected while testing phases 9 to 12. Effort as above.
 
 ### Already done
 
+- Video questions: a YouTube video on the projector as long as the question (phase 73).
+
 - Bubble-gum press animations and playful details (phase 11 follow-up).
 - Drag and drop for questions with a drag preview and a pop on landing (phase 11).
 - Structured game settings: readable summary when collapsed, real collapse and expand controls, tabs instead of one long list (phase 11).

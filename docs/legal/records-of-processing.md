@@ -34,6 +34,7 @@ No special categories of data (Article 9) are intended. No automated decision-ma
 |---|---|---|---|
 | [hosting provider, as in `HOSTING_PROVIDER`] | Processor (Article 28) | All of the above, stored and processed to run the service | [region]; data processing agreement: [link]; transfers outside the EU/EEA: [adequacy decision / standard contractual clauses] |
 | [e-mail provider, as in `MAIL_PROVIDER`, e.g. Brevo] (only with `BREVO_API_KEY`) | Processor (Article 28) | Hosts' e-mail addresses and login codes; admins' addresses and the sign-up notices (new hosts' usernames and addresses); the provider's send logs | [EU region]; data processing agreement: [link] |
+| YouTube (Google), only for questions with a video | Independent controller | The projector's browser loads YouTube's privacy-enhanced player (`youtube-nocookie.com`) while such a question runs, so YouTube sees that browser's address; no nickname, answer or account data is sent. Quizmoo stores only the video link in the question | Its own terms; only the projector, never the phones; review before use by a client or a public body |
 | GitHub (Feedback link, optional) | Independent controller | Only what a host chooses to write in an issue | Its own terms; the issue form asks for no personal data |
 
 The hosting provider and the e-mail provider require a compliance review (data processing agreement, sub-processors, data location, security certifications) before the service is used beyond a private circle, and always before use by a client or a public body.
